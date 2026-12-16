@@ -1,0 +1,33 @@
+# Configuración para servidores Apache (la mayoría de hostings con cPanel).
+# El sitio es estático: no necesita PHP ni base de datos.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType video/mp4 .mp4
+  AddType text/vtt .vtt
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Direcciones que no existen: se muestra el micrositio (que redirige a la portada).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# Caché: los archivos de assets/ cambian de nombre en cada versión; fotos y videos casi no cambian.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|webp|png|mp4|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,43 @@
+/* La vuelta a Cundinamarca 360° — tokens del design system (v1) */
+:root{
+  --azul-campana:#1F3FD6;
+  --azul-profundo:#0B1F8F;
+  --amarillo-campana:#FFD60A;
+  --rojo-tricolor:#C8201A;
+  --azul-gobernacion:#094360;
+  --superficie:#FFFFFF;
+  --superficie-alt:#F5F6FA;
+  --tinta:#0E1530;
+  --texto-secundario:#4A5270;
+  --borde:#D9DDEA;
+  --velo-foto:rgba(11, 31, 143, 0.72);
+  --foco:#FFD60A;
+  --cat-agua:#3EC1F0;
+  --cat-ecosistemas:#5DCB61;
+  --cat-cultura:#FF8A4C;
+  --cat-inteligentes:#C5E64A;
+  --cat-noche:#8E7CF7;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:16px;
+  --space-4:24px;
+  --space-5:48px;
+  --space-6:96px;
+  --radius-0:0px;
+  --radius-1:6px;
+  --radius-2:8px;
+  --radius-pill:999px;
+  --font-sans:Poppins, "Segoe UI", Arial, sans-serif;
+}
+
+/* Estilos de texto */
+.display{font-size:56px;line-height:1.05;font-weight:700}
+.titulo-1{font-size:40px;line-height:1.1;font-weight:700}
+.titulo-2{font-size:28px;line-height:1.2;font-weight:700}
+.titulo-3{font-size:20px;line-height:1.3;font-weight:600}
+.cifra{font-size:48px;line-height:1;font-weight:700}
+.cuerpo{font-size:17px;line-height:1.6;font-weight:400}
+.meta{font-size:14px;line-height:1.5;font-weight:400;color:var(--texto-secundario)}
+.etiqueta{font-size:12px;line-height:1.3;font-weight:600}
+@media (max-width:767px){.display{font-size:32px}
+.titulo-1{font-size:28px}}

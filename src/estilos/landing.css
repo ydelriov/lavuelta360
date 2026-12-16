@@ -1,0 +1,152 @@
+/* Landing «La foto primero»: hero, mapa con fotos, galería en mosaico, visor inmersivo y video del autor. */
+
+/* Selector de propuestas en la franja de la maqueta */
+.propuestas{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.propuestas a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.propuestas a[aria-current="page"]{text-decoration-thickness:3px}
+
+/* Hero a sangre: la foto ocupa toda la pantalla */
+.hero-foto{position:relative;height:calc(100vh - 48px - 64px - 44px);min-height:460px;max-height:860px}
+.hero-foto .marcador{position:absolute;inset:0;border:0}
+.hero-foto .marcador>span:first-child{font-size:16px}
+.hero-texto{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--wf-blanco);border-top:1px solid var(--wf-3);padding:var(--space-3) 0}
+.hero-texto .contenedor{display:grid;gap:var(--space-3);align-items:end}
+@media (min-width:900px){.hero-texto .contenedor{grid-template-columns:1fr auto}}
+.hero-texto .antetitulo{font-size:14px;font-weight:600;color:var(--wf-texto-2)}
+.hero-texto h1{font-size:28px;line-height:1.1;font-weight:700;margin:4px 0 6px}
+@media (min-width:768px){.hero-texto h1{font-size:40px}}
+.hero-texto .foto-de{font-size:15px}
+.hero-controles{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.hero-controles .flecha{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--wf-tinta);background:var(--wf-blanco);cursor:pointer;font-size:18px}
+.hero-controles .contador{font-size:14px;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.hero-foto .nota{position:absolute;z-index:4;top:var(--space-3);left:var(--space-3);margin:0;max-width:420px}
+
+/* Tira de cifras bajo el hero */
+.tira{border-bottom:1px solid var(--wf-3)}
+.tira .contenedor{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);padding-top:var(--space-3);padding-bottom:var(--space-3);font-size:15px}
+.tira b{font-size:20px;margin-right:6px}
+
+/* Capítulos de ganadoras: una categoría por capítulo */
+.capitulo{padding:var(--space-5) 0;border-top:1px solid var(--wf-3)}
+.capitulo:first-of-type{border-top:0;padding-top:var(--space-3)}
+.capitulo-cabeza{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:baseline;margin-bottom:var(--space-3)}
+.capitulo-cabeza h3{font-size:24px;line-height:1.2;font-weight:700}
+.capitulo-cabeza p{color:var(--wf-texto-2);font-size:15px}
+.podio-b{display:grid;gap:var(--space-3)}
+@media (min-width:768px){.podio-b{grid-template-columns:1fr 1fr}.podio-b .foto:first-child{grid-column:1/-1}}
+.podio-b .foto:first-child .marcador{aspect-ratio:21/9}
+@media (max-width:767px){.podio-b .foto:first-child .marcador{aspect-ratio:4/3}}
+.tira-fotos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,32%);gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-2)}
+.tira-fotos .foto{scroll-snap-align:start}
+@media (max-width:600px){.tira-fotos{grid-auto-columns:80%}}
+
+/* Foto con pie: la imagen manda y el texto va encima, pequeño */
+.foto{position:relative;display:block;text-decoration:none;color:var(--wf-tinta)}
+.foto .marcador{aspect-ratio:3/2;height:100%}
+.foto .pie-foto{display:block;position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--wf-blanco);padding:8px 10px;font-size:13px;line-height:1.35;border-top:1px solid var(--wf-3)}
+.foto .pie-foto b{display:block;font-size:15px;font-weight:600}
+.foto .distintivo{position:absolute;z-index:3;top:8px;left:8px}
+.foto:hover .pie-foto b,.foto:focus-visible .pie-foto b{text-decoration:underline;text-decoration-thickness:2px}
+
+/* Mosaico de la galería */
+.mosaico{display:grid;gap:var(--space-2);grid-template-columns:repeat(2,1fr);grid-auto-rows:200px;grid-auto-flow:dense}
+@media (min-width:768px){.mosaico{grid-template-columns:repeat(3,1fr);grid-auto-rows:220px}}
+@media (min-width:1100px){.mosaico{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px}}
+.mosaico .foto .marcador{aspect-ratio:auto}
+.mosaico .foto.grande{grid-column:span 2;grid-row:span 2}
+.mosaico .foto.ancha{grid-column:span 2}
+.mosaico .vacio{grid-column:1/-1}
+.filtros-b{display:grid;gap:var(--space-3);margin-bottom:var(--space-3)}
+@media (min-width:900px){.filtros-b{grid-template-columns:2fr 1fr 1fr 1fr;align-items:end}}
+
+/* Concurso en resumen */
+.resumen{display:grid;gap:var(--space-5)}
+@media (min-width:900px){.resumen{grid-template-columns:1fr 1fr}}
+
+/* Visor inmersivo (lightbox) */
+.inmersivo{position:fixed;inset:0;z-index:60;background:#161616;color:#fff;display:grid;grid-template-rows:auto 1fr auto}
+.inmersivo[hidden]{display:none}
+.inmersivo-cabeza{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3)}
+.inmersivo-cabeza .contador{font-size:14px;color:#ccc}
+.inmersivo .cerrar{background:transparent;color:#fff;border-color:#fff}
+.inmersivo-escena{position:relative;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;min-height:0}
+.inmersivo-escena .marcador{height:100%;border-color:#444;background:#2a2a2a;color:#bbb}
+.inmersivo-escena .marcador::before{background:linear-gradient(to top right,transparent calc(50% - 1px),#444 50%,transparent calc(50% + 1px))}
+.inmersivo-escena .marcador::after{background:linear-gradient(to top left,transparent calc(50% - 1px),#444 50%,transparent calc(50% + 1px))}
+.inmersivo-escena .marcador>span:first-child{background:#2a2a2a}
+.inmersivo-escena .flecha{width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer;font-size:18px;justify-self:center}
+@media (max-width:767px){.inmersivo-escena{grid-template-columns:1fr}.inmersivo-escena .flecha{position:absolute;z-index:4;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5)}.inmersivo-escena .flecha.ant{left:8px}.inmersivo-escena .flecha.sig{right:8px}}
+.inmersivo-info{padding:var(--space-3);display:grid;gap:var(--space-2);max-width:1100px;margin:0 auto;width:100%}
+@media (min-width:900px){.inmersivo-info{grid-template-columns:1fr 1fr;column-gap:var(--space-5);align-items:start}}
+.inmersivo-info .ficha-titulo{font-size:22px}
+.inmersivo-info .meta{color:#ccc}
+.inmersivo-info a{color:#fff}
+.inmersivo .etiqueta-cat{background:#fff;color:var(--wf-tinta)}
+.inmersivo .distintivo{background:#fff;color:var(--wf-tinta)}
+.inmersivo .distintivo.finalista{background:transparent;color:#fff;border-color:#fff}
+.inmersivo .audio{border-color:#fff}
+.inmersivo .audio button{background:#fff;color:var(--wf-tinta)}
+.inmersivo .audio .barra{background:#444}.inmersivo .audio .barra i{background:#fff}
+.inmersivo .audio .tiempo{color:#ccc}
+.inmersivo .transcripcion{background:#262626;color:#eee}
+.inmersivo :focus-visible{outline-color:#fff}
+#inm-visor{height:100%;min-height:240px;padding:0 0 var(--space-2)}
+@media (max-width:767px){#inm-visor{padding:0}}
+@media (max-width:767px){
+  .propuestas{gap:var(--space-3)}
+  .propuestas .larga,.banda-maqueta .acciones>span{display:none}
+  .banda-maqueta .contenedor{flex-wrap:nowrap}
+}
+
+/* Mapa como puerta de entrada (propuesta B) */
+.explorar-zona{display:grid;gap:var(--space-4);margin-top:var(--space-4);align-items:start}
+@media (min-width:1000px){.explorar-zona{grid-template-columns:1fr 1fr}}
+.vista-muni{background:var(--wf-blanco);border:1px solid var(--wf-3);padding:var(--space-3);display:grid;gap:var(--space-3);min-height:100%}
+.vista-muni:focus{outline:none}
+.vista-muni:focus-visible{outline:3px solid var(--wf-foco);outline-offset:3px}
+.vista-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2);align-items:baseline}
+.vista-cabeza h3{font-size:24px;line-height:1.2;font-weight:700}
+.vista-fotos{display:grid;gap:var(--space-2);grid-template-columns:1fr 1fr}
+.vista-fotos .foto:first-child{grid-column:1/-1}
+.vista-fotos .foto:first-child .marcador{aspect-ratio:16/9}
+.vista-fotos .foto .marcador{aspect-ratio:4/3}
+.vista-vacia{display:grid;place-items:center;text-align:center;color:var(--wf-texto-2);min-height:320px;border:1.5px dashed var(--wf-4);padding:var(--space-4)}
+.lista-alt{margin-top:var(--space-4)}
+.lista-alt summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.lista-alt .lista-muni{columns:2;max-height:none;margin-top:var(--space-2)}
+@media (min-width:768px){.lista-alt .lista-muni{columns:4}}
+.pin[aria-pressed="true"]{background:var(--wf-blanco);color:var(--wf-tinta);border-color:var(--wf-tinta);z-index:3}
+.inmersivo-info .acciones-inm{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:8px}
+/* La foto toma el ancho de su columna; la altura sale de la proporción (evita que se desborde) */
+@media (min-width:1000px){.explorar-zona{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vista-muni{grid-template-columns:minmax(0,1fr)}
+.vista-fotos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.vista-fotos .foto .marcador,.podio-b .foto .marcador,.tira-fotos .foto .marcador{height:auto;width:100%}
+.vista-fotos .foto .pie-foto,.podio-b .foto .pie-foto,.tira-fotos .foto .pie-foto{position:static;display:block;border-top:0;background:none;padding:8px 0 0}
+.vista-muni>a.enlace{justify-self:start}
+
+/* Video en el visor inmersivo (fondo oscuro) */
+.inmersivo .relato{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
+.inmersivo .video-autor{background:#262626;border-color:#444;color:#ccc;width:100%;height:auto}
+.inmersivo .video-autor .play{background:#fff;color:var(--wf-tinta)}
+.inmersivo .relato-titulo{color:#fff}
+@media (max-width:600px){.inmersivo .relato{grid-template-columns:minmax(0,110px) minmax(0,1fr)}}
+
+/* Capítulo de categoría: top 3 y finalistas */
+.sub-capitulo{font-size:15px;font-weight:600;margin:var(--space-4) 0 var(--space-2);display:flex;align-items:center;gap:8px}
+.capitulo-cabeza+.sub-capitulo{margin-top:0}
+.sub-capitulo span{font-size:12px;font-weight:600;border:1px solid var(--wf-3);border-radius:var(--radius-pill);padding:1px 8px;color:var(--wf-texto-2)}
+
+/* Conmutador de momento en la franja de la maqueta (la landing ya no tiene sección de ganadoras) */
+.banda-maqueta .momento{display:inline-flex;align-items:center;gap:8px}
+.banda-maqueta .conmutador{margin:0;padding:2px;border-width:1px}
+.banda-maqueta .conmutador button{min-height:34px;padding:0 12px;font-size:13px}
+@media (max-width:767px){.banda-maqueta .acciones>span.momento{display:inline-flex}.banda-maqueta .momento>span:first-child{display:none}.banda-maqueta .contenedor{flex-wrap:wrap}}
+
+/* Lista de municipios dentro del recuadro del mapa (sin bloque vacío debajo) y transición entre secciones */
+.mapa .lista-alt{margin-top:var(--space-3);border-top:1px solid var(--wf-3);padding-top:var(--space-2)}
+.mapa .lista-alt summary{font-size:14px;min-height:44px}
+.mapa .lista-alt .lista-muni{columns:2;font-size:14px}
+@media (min-width:768px){.mapa .lista-alt .lista-muni{columns:3}}
+.seccion.explorar{padding-bottom:var(--space-5)}
+.seccion.explorar+.seccion{border-top:1px solid var(--wf-3)}

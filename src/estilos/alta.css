@@ -1,0 +1,308 @@
+/* Alta fidelidad · La vuelta a Cundinamarca 360°
+   Capa visual del design system v1 sobre la estructura de la maqueta (maqueta.css + fotos.css).
+   Tokens: tokens.css.  */
+
+:root{
+  --wf-blanco:#FFFFFF;
+  --wf-1:var(--superficie-alt);
+  --wf-2:#E8EBF3;
+  --wf-3:var(--borde);
+  --wf-4:#8C94AE;
+  --wf-tinta:var(--tinta);
+  --wf-texto-2:var(--texto-secundario);
+  --wf-foco:var(--azul-campana);
+  --ancho:1240px;
+}
+body{color:var(--tinta);font-size:17px}
+h1,h2,h3{letter-spacing:-.01em}
+a{text-decoration-color:var(--azul-campana)}
+:focus-visible{outline:3px solid var(--azul-campana);outline-offset:3px}
+.sobre-azul :focus-visible,.hero-a :focus-visible,.pie :focus-visible,.inmersivo :focus-visible{outline-color:var(--foco)}
+
+/* Franja de la maqueta (solo en la propuesta, no en el sitio final) */
+.banda-maqueta{background:var(--superficie-alt);color:var(--tinta);border-bottom:1px solid var(--borde);font-size:13px}
+.banda-maqueta .contenedor{min-height:44px}
+.banda-maqueta .momento{display:inline-flex;align-items:center;gap:8px}
+.banda-maqueta .conmutador{margin:0;border-width:1px;border-color:var(--borde);padding:2px;background:#fff}
+.banda-maqueta .conmutador button{min-height:34px;padding:0 12px;font-size:13px}
+.banda-maqueta .conmutador button[aria-pressed="true"]{background:var(--tinta)}
+.banda-maqueta a{text-decoration-color:var(--azul-campana)}
+@media (max-width:767px){.banda-maqueta .contenedor{flex-wrap:wrap!important;padding-top:4px;padding-bottom:4px}.banda-maqueta .momento>span:first-child{display:none}}
+
+/* 1. Encabezado */
+.gov{background:var(--azul-gobernacion);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+.gov .contenedor{min-height:36px}
+.cabecera .contenedor{min-height:76px}
+.marca{gap:16px}
+.marca img{height:64px;width:auto;display:block}
+.marca .nombre{font-size:16px;line-height:1.2;padding-left:16px;border-left:1px solid var(--borde)}
+.menu a{font-size:15px;color:var(--tinta);border-bottom:2px solid transparent;text-decoration:none}
+.menu a:hover{border-bottom-color:var(--azul-campana);text-decoration:none}
+.boton-menu{border-color:var(--borde);font-weight:600}
+@media (max-width:899px){.marca img{height:52px}.marca .nombre{font-size:13px;padding-left:12px}}
+@media (max-width:420px){.marca .nombre{display:none}}
+
+/* Botones y enlaces del design system */
+.boton{height:48px;min-height:48px;padding:0 28px;font-weight:700;background:var(--azul-campana);color:#fff}
+.sobre-azul .boton,.hero-a .boton{background:var(--amarillo-campana);color:var(--tinta)}
+.enlace,.lnk{font-weight:700;color:var(--tinta);text-decoration:none;border-bottom:2px solid var(--azul-campana);padding-bottom:2px}
+.enlace:hover,.lnk:hover{border-bottom-width:3px}
+.sobre-azul .enlace,.hero-a .enlace{color:#fff;border-bottom-color:var(--amarillo-campana)}
+
+/* Franja tricolor en el orden de la bandera de Cundinamarca: azul, amarillo y rojo */
+.franja{height:4px;background:linear-gradient(to right,var(--azul-campana) 0 33.33%,var(--amarillo-campana) 33.33% 66.66%,var(--rojo-tricolor) 66.66%)}
+
+/* Secciones */
+.seccion.alt{background:var(--superficie-alt)}
+.seccion h2{letter-spacing:-.015em}
+.entradilla{color:var(--texto-secundario);font-size:18px}
+
+/* Etiquetas, distintivos y chips */
+.etiqueta-cat{height:28px;padding:0 12px;border:0;border-radius:var(--radius-1);font-size:12px;font-weight:600;color:var(--tinta)}
+.etiqueta-cat::before{display:none}
+.etiqueta-cat[data-cat="agua"],.chip[data-valor="agua"]::before{background:var(--cat-agua)}
+.etiqueta-cat[data-cat="ecosistemas"],.chip[data-valor="ecosistemas"]::before{background:var(--cat-ecosistemas)}
+.etiqueta-cat[data-cat="cultura"],.chip[data-valor="cultura"]::before{background:var(--cat-cultura)}
+.etiqueta-cat[data-cat="inteligentes"],.chip[data-valor="inteligentes"]::before{background:var(--cat-inteligentes)}
+.etiqueta-cat[data-cat="noche"],.chip[data-valor="noche"]::before{background:var(--cat-noche)}
+.distintivo{height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--radius-1);background:var(--amarillo-campana);color:var(--tinta);font-weight:700;box-shadow:inset 0 -4px 0 0 var(--rojo-tricolor)}
+.distintivo{background-image:linear-gradient(to right,var(--azul-campana) 0 33.33%,var(--amarillo-campana) 33.33% 66.66%,var(--rojo-tricolor) 66.66%);background-size:100% 4px;background-position:bottom;background-repeat:no-repeat;background-color:var(--amarillo-campana);box-shadow:none;padding-bottom:3px}
+.distintivo.finalista{background:var(--azul-campana);color:#fff;border:0;padding-bottom:0}
+.chip{min-height:44px;border:1px solid var(--borde);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;color:var(--tinta)}
+.chip[data-valor]:not([data-valor=""])::before{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(14,21,48,.45)}
+.chip[aria-pressed="true"]{background:var(--azul-campana);border-color:var(--azul-campana);color:#fff}
+.conmutador{border-color:var(--borde)}
+.conmutador button[aria-pressed="true"]{background:var(--azul-campana)}
+
+/* Imagen de fotografía */
+.foto-img{position:relative;overflow:hidden;background:#C9D1E3;aspect-ratio:4/3}
+.foto-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+a:hover .foto-img img{transform:scale(1.04)}
+.foto-img .etiqueta-cat{position:absolute;top:8px;left:8px;z-index:2}
+.foto-img .b360{position:absolute;top:8px;right:8px;z-index:2;border-radius:var(--radius-1);background:rgba(14,21,48,.75);color:#fff;font-size:12px;font-weight:600;padding:4px 8px}
+@media (prefers-reduced-motion:reduce){.foto-img img{transition:none}a:hover .foto-img img{transform:none}}
+
+/* Tarjeta de fotografía (galería y ganadores de la propuesta A) */
+.tarjeta{display:flex;flex-direction:column;gap:0;color:var(--tinta)}
+.tarjeta .foto-img{order:1}
+.tarjeta .distintivo{order:2;position:static;align-self:flex-start;margin-top:12px}
+.tarjeta h3{order:3;font-size:20px;line-height:1.3;margin:8px 0 4px}
+.tarjeta .meta{order:4;font-size:14px;color:var(--texto-secundario)}
+.tarjeta:hover h3{text-decoration:none;color:var(--azul-campana)}
+.rejilla{gap:var(--space-5) var(--space-4)}
+@media (max-width:480px){.rejilla{grid-template-columns:1fr;gap:var(--space-4)}}
+
+/* Filtros */
+.campo input,.campo select{border:1px solid var(--borde);font-size:15px}
+.campo{font-size:13px;color:var(--texto-secundario)}
+.resultado{color:var(--texto-secundario)}
+.mas button{border-color:var(--borde)}
+
+/* Mapa */
+.mapa{border-color:var(--borde)}
+.mapa-lienzo svg path{fill:#FFFFFF;stroke:#B9C1D6;stroke-width:.7}
+.mapa-lienzo svg path.con-fotos{fill:#E3E8F7}
+.mapa-lienzo svg path.activo{fill:#C3CEF6}
+.pin{width:30px;height:30px;border:2px solid #fff;background:var(--azul-campana);color:#fff;box-shadow:0 0 0 1px rgba(14,21,48,.35)}
+.pin[data-cat="agua"]{background:var(--cat-agua);color:var(--tinta)}
+.pin[data-cat="ecosistemas"]{background:var(--cat-ecosistemas);color:var(--tinta)}
+.pin[data-cat="cultura"]{background:var(--cat-cultura);color:var(--tinta)}
+.pin[data-cat="inteligentes"]{background:var(--cat-inteligentes);color:var(--tinta)}
+.pin[data-cat="noche"]{background:var(--cat-noche);color:var(--tinta)}
+.pin:hover,.pin[aria-expanded="true"],.pin[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--amarillo-campana)}
+.mapa-leyenda{gap:8px 16px}
+.mapa-leyenda .ley{display:inline-flex;align-items:center;gap:6px}
+.mapa-leyenda .ley i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(14,21,48,.45)}
+@media (max-width:599px){.pin{width:24px;height:24px}}
+
+/* Visor 360° (Pannellum) */
+.visor-360{position:relative;border-radius:var(--radius-2);overflow:hidden;background:#0E1530;aspect-ratio:16/10}
+.visor-360 .pano{position:absolute;inset:0}
+.visor-360 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visor-360 .vcr{position:absolute;z-index:5;left:0;bottom:0;background:var(--velo-foto);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;max-width:calc(100% - 60px)}
+.visor-360 .pista{position:absolute;z-index:5;top:10px;left:10px;background:rgba(14,21,48,.75);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:var(--radius-1);pointer-events:none}
+.visor-360 .pnlm-container{background:#0E1530}
+.visor-360 .pnlm-load-box{background:rgba(14,21,48,.85);border-radius:var(--radius-2);font-family:var(--font-sans)}
+.visor-360 .pnlm-controls-container{top:auto;bottom:40px;left:auto;right:10px}
+.visor-360 .pnlm-zoom-controls,.visor-360 .pnlm-fullscreen-toggle-button{border-radius:var(--radius-2)}
+.ficha-visor.visor-360{aspect-ratio:2/1;min-height:300px}
+@media (max-width:767px){.ficha-visor.visor-360{aspect-ratio:4/5;height:auto}}
+
+/* Panel del mapa (propuesta A) */
+.panel{border-left:0;box-shadow:-1px 0 0 var(--borde)}
+.panel .visor-360{aspect-ratio:4/3}
+.panel-cabeza h2{font-size:18px;font-weight:700}
+.cerrar{border:1px solid var(--borde)}
+
+/* Audio */
+.audio{border:1px solid var(--borde);border-radius:var(--radius-pill);padding:6px 16px 6px 6px}
+.audio button{background:var(--azul-campana)}
+.audio .barra{background:#E3E8F7}.audio .barra i{background:var(--azul-campana)}
+.transcripcion{background:var(--superficie-alt);border-radius:0}
+
+/* 2. Hero de campaña (propuesta A) */
+.hero-a{background:var(--azul-campana);color:#fff;position:relative;padding:56px 0 120px}
+.hero-a .contenedor{display:grid;gap:var(--space-5);align-items:center}
+@media (min-width:900px){.hero-a .contenedor{grid-template-columns:1.05fr 1fr}}
+.hero-a h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:700;margin:0 0 16px}
+.hero-a p{font-size:18px;max-width:520px;margin:0 0 28px;color:#E6EBFF}
+.hero-a .hrow{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero-a .hd{display:flex;flex-direction:column;font-size:13px;line-height:1.3}
+.hero-a .hd b{font-size:36px;line-height:1;color:var(--amarillo-campana)}
+.hero-a .foto-hero{position:relative}
+.hero-a .foto-hero .foto-img{aspect-ratio:4/3}
+.hero-a .foto-hero .vcr{position:absolute;left:0;bottom:0;background:var(--velo-foto);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;z-index:3}
+.hero-a .curva{position:absolute;left:0;bottom:-1px;width:100%;height:72px;display:block}
+
+/* El concurso */
+.cifra-caja{border-top:4px solid var(--azul-campana)}
+.cifra-caja b{color:var(--azul-campana)}
+.entidades span{border:1px solid var(--borde);border-radius:var(--radius-1);background:#fff}
+.lista-cat .etiqueta-cat{min-width:190px;justify-content:flex-start}
+.fechas li:last-child b{color:var(--azul-campana)}
+
+/* 7. Pie */
+.pie{background:#fff;padding:0}
+.pie .ofi{padding:28px 0;border-bottom:1px solid var(--borde)}
+.pie .ofi .contenedor{justify-content:flex-start;gap:32px}
+.pie .ofi img{height:56px;width:auto;display:block}
+.pie .ofi img + img{height:64px}
+.pie .foot{background:var(--azul-profundo);color:#fff;padding:28px 0;font-size:14px}
+.pie .foot .contenedor{display:grid;gap:16px 32px}
+@media (min-width:900px){.pie .foot .contenedor{grid-template-columns:1.2fr 1fr 1fr}}
+.pie .foot a{color:#fff;text-decoration:none;border-bottom:2px solid var(--amarillo-campana);font-weight:600}
+.pie .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pie .foot ul a{display:inline-flex;min-height:32px;align-items:center}
+.pie .legal{color:#C9D1F5;font-size:13px;grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;margin:0}
+
+/* Créditos de las fotos de ejemplo */
+.creditos-nota{font-size:13px;color:var(--texto-secundario)}
+.creditos-nota a{color:inherit}
+
+/* ---------- Propuesta B ---------- */
+.hero-foto{background:#0E1530}
+.hero-foto .foto-img{position:absolute;inset:0;aspect-ratio:auto}
+.hero-foto .foto-img img{transition:none}
+.hero-texto{background:#fff;border-top:0}
+.hero-texto .antetitulo{color:var(--azul-campana);font-weight:700}
+.hero-controles .flecha{border:1px solid var(--borde)}
+.tira{background:var(--azul-campana);color:#fff;border:0}
+.tira b{color:var(--amarillo-campana)}
+.capitulo{border-top:1px solid var(--borde)}
+.capitulo-cabeza h3{font-size:28px}
+.capitulo-cabeza .etiqueta-cat{align-self:center}
+.foto .foto-img{aspect-ratio:3/2}
+.foto .pie-foto{font-size:13px;color:var(--texto-secundario)}
+.foto .pie-foto b{color:var(--tinta);font-size:16px}
+.vista-fotos .foto .foto-img,.podio-b .foto .foto-img,.tira-fotos .foto .foto-img{height:auto;width:100%}
+.vista-fotos .foto:first-child .foto-img{aspect-ratio:16/9}
+.podio-b .foto:first-child .foto-img{aspect-ratio:21/9}
+@media (max-width:767px){.podio-b .foto:first-child .foto-img{aspect-ratio:4/3}}
+.mosaico .foto .foto-img{aspect-ratio:auto;height:100%}
+.mosaico .foto .pie-foto{position:absolute;left:0;right:0;bottom:0;background:rgba(14,21,48,.78);color:#E6EBFF;border:0;padding:8px 12px}
+.mosaico .foto .pie-foto b{color:#fff}
+.explorar{background:var(--superficie-alt)}
+.vista-muni{border-color:var(--borde)}
+.vista-vacia{border-color:var(--borde)}
+.inmersivo{background:#0B1024}
+.inmersivo-escena .visor-360{height:100%;aspect-ratio:auto;border-radius:0}
+.inmersivo .etiqueta-cat{color:var(--tinta)}
+.inmersivo .distintivo.finalista{background:var(--azul-campana);color:#fff;border:0}
+
+.compartir{align-self:start}
+.inmersivo .enlace{color:#fff;border-bottom-color:var(--amarillo-campana)}
+
+/* Propuesta B: el distintivo va debajo de la etiqueta de categoría, no encima */
+.foto>.distintivo{top:44px;left:8px}
+@media (max-width:767px){.banda-maqueta .acciones>span.momento{display:inline-flex}}
+
+/* Video del autor */
+.video-autor{background:var(--tinta);border:0;color:#fff}
+.video-autor small{color:#C9D1F5}
+.video-autor .play{background:var(--amarillo-campana);color:var(--tinta)}
+.inmersivo .video-autor{background:#1A2140;color:#fff}
+.inmersivo .video-autor .play{background:var(--amarillo-campana);color:var(--tinta)}
+.relato-titulo{font-weight:700}
+/* Fotos 360° en el hero: se acercan sobre la franja del paisaje para no mostrar tanto cielo ni suelo */
+#hero-foto.pano img{transform:scale(1.45);transform-origin:50% 64%}
+@media (max-width:767px){#hero-foto.pano img{transform:scale(1.5);transform-origin:50% 88%}}
+@media (max-width:599px){.vista-fotos .foto:not(:first-child) .b360{display:none}}
+/* El encabezado queda pegado arriba. */
+.cabecera{top:0}
+html{scroll-padding-top:96px}
+.pie .ofi .contenedor{display:flex;flex-wrap:wrap;align-items:center}
+/* Encabezado «logo que sobresale»: barra blanca delgada con línea azul; el logo cuelga sobre la foto
+   y se encoge al bajar. En las páginas sin foto arriba, el contenido deja espacio para el logo. */
+.logo-sobresale{border-bottom:4px solid var(--azul-campana)}
+.logo-sobresale .contenedor{min-height:72px}
+.logo-sobresale .marca{align-self:flex-start;align-items:flex-start;height:72px;position:relative;z-index:2}
+.logo-sobresale .marca img{height:116px;margin-top:8px;transition:height .2s ease,margin .2s ease}
+.logo-sobresale.compacta .marca img{height:64px;margin-top:4px}
+.logo-sobresale .menu a{color:var(--azul-profundo);font-size:16px}
+.logo-sobresale .menu{z-index:3}
+.logo-sobresale:not(.sobre-foto) + *{padding-top:48px}
+@media (max-width:899px){
+  .logo-sobresale .contenedor{min-height:64px}
+  .logo-sobresale .marca{height:64px}
+  .logo-sobresale .marca img{height:84px;margin-top:6px}
+  .logo-sobresale.compacta .marca img{height:56px;margin-top:4px}
+  .logo-sobresale:not(.sobre-foto) + *{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){.logo-sobresale .marca img{transition:none}}
+/* Franja de entidades del pie (Gobernación, Bienestar Verde, CTeI, IDECUT), en blanco para que los logos se lean bien. */
+.pie .entidades{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 0}
+.pie .entidades li{display:flex;align-items:center;padding:0 28px;border-left:1px solid var(--borde);min-height:64px}
+.pie .entidades li:first-child{padding-left:0;border-left:0}
+.pie .entidades li:last-child{padding-right:0}
+.pie .entidades img{height:56px;width:auto}
+.pie .entidades li:last-child img{height:64px}
+.pie .secretaria{flex-direction:column;align-items:flex-start!important;justify-content:center;line-height:1.2}
+.pie .secretaria b{font-size:20px;font-weight:700;color:var(--azul-profundo);padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid var(--azul-campana)}
+.pie .secretaria span{border:0;background:none;padding:0;border-radius:0;font-size:13px;color:var(--tinta);display:flex;align-items:center;gap:8px}
+.pie .secretaria i{display:inline-block;width:26px;height:6px;background:radial-gradient(circle,#1F3FD6 2.6px,transparent 3px) 0 0/8.6px 6px no-repeat,radial-gradient(circle,#FFD60A 2.6px,transparent 3px) 8.6px 0/8.6px 6px no-repeat,radial-gradient(circle,#D62828 2.6px,transparent 3px) 17.2px 0/8.6px 6px no-repeat}
+@media (max-width:1099px){
+  .pie .entidades{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pie .entidades li{padding:0;border-left:0}
+  .pie .entidades li:last-child{order:-1;justify-content:flex-end}
+  .pie .entidades li:first-child{order:-2}
+}
+@media (max-width:560px){
+  .pie .secretaria{grid-column:1/-1}
+  .pie .secretaria b{font-size:18px}
+}
+
+.pie .ofi .contenedor{display:block}
+
+/* Filtros de la galería: los cuatro campos con el mismo alto, borde, fondo, letra y ancho. */
+.filtros-b{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px;align-items:end}
+.filtros-b .campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--tinta);min-width:0}
+.filtros-b input,.filtros-b select{box-sizing:border-box;width:100%;height:48px;min-height:48px;margin:0;padding:0 14px;border:1.5px solid #B9C1D9;border-radius:8px;background-color:#fff;color:var(--tinta);font:400 16px/1 Poppins,"Segoe UI",Arial,sans-serif;-webkit-appearance:none;appearance:none}
+.filtros-b select{padding-right:40px;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1F8F' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.filtros-b input::placeholder{color:#5A6380}
+.filtros-b input:hover,.filtros-b select:hover{border-color:var(--azul-campana)}
+.filtros-b input:focus-visible,.filtros-b select:focus-visible{outline:3px solid var(--azul-campana);outline-offset:2px;border-color:var(--azul-campana)}
+@media (max-width:599px){
+  .filtros-b{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 8px}
+  .filtros-b .campo-buscar{grid-column:1/-1}
+  .filtros-b select{padding:0 30px 0 10px;background-position:right 10px center;font-size:15px}
+}
+
+/* Celular: los chips del mapa en una sola fila que se desliza, y el mosaico en una columna para que la foto, las etiquetas y el crédito se lean bien. */
+@media (max-width:599px){
+  #filtro-mapa{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #filtro-mapa::-webkit-scrollbar{display:none}
+  #filtro-mapa .chip{flex:0 0 auto;white-space:nowrap}
+  .mosaico{grid-template-columns:1fr;grid-auto-rows:260px;gap:12px}
+  .mosaico .foto.grande,.mosaico .foto.ancha{grid-column:auto;grid-row:auto}
+}
+/* Celular: las fotos del municipio o del top 3 una debajo de otra, para que las etiquetas no se monten. */
+@media (max-width:599px){
+  .vista-fotos{grid-template-columns:1fr!important}
+  .vista-fotos .foto .foto-img{aspect-ratio:16/9}
+  .vista-fotos .foto:not(:first-child) .b360{display:inline-flex}
+}
+
+/* Hero: el primer puesto y la categoría como etiquetas sobre el título. */
+.hero-etiquetas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.hero-etiquetas .distintivo.hero-puesto{height:34px;padding:0 14px 3px;font-size:15px;letter-spacing:.01em}
+.hero-etiquetas .etiqueta-cat{display:inline-flex;align-items:center;height:34px;padding:0 14px;font-size:14px}
