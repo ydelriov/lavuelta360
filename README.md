@@ -68,11 +68,11 @@ Los visitantes cargan el visor 360° (Pannellum) desde `cdnjs.cloudflare.com` y 
 
 Las fotos y los videos ya preparados para la web están en `public/medios/` y sus datos (autor, municipio, categoría, puesto, lugar, video) en `public/datos/finalistas.json`. Para agregar uno:
 
-1. Pon el archivo en `public/medios/fotos/` (tres tamaños: `<id>-800.jpg`, `<id>-1200.jpg` y `<id>-2000.jpg`) o en `public/medios/videos/` (`<id>.mp4` y su portada `<id>.jpg`).
-2. Actualiza su registro en `public/datos/finalistas.json` (por ejemplo, `"video": "videos/<id>.mp4"`).
+1. Pon el archivo en `public/medios/fotos/` (tres tamaños: `<id>-800.jpg`, `<id>-1200.jpg` y `<id>-2000.jpg`) o en `public/medios/videos/` (`<postulacion>.mp4` o `.mov` y su portada `<postulacion>.jpg`).
+2. Actualiza su registro en `public/datos/finalistas.json` (por ejemplo, `"video": "videos/1009.mp4"`).
 3. `npm run build` y publicar de nuevo.
 
-Las fotos deben publicarse **sin metadatos EXIF ni ubicación GPS**, y los videos en H.264 (MP4), de máximo 60 segundos. Maloka tiene la herramienta que prepara los originales automáticamente.
+Las fotos deben publicarse **sin metadatos EXIF ni ubicación GPS**, y los videos en H.264 (MP4 o MOV), de máximo 60 segundos. Maloka tiene la herramienta que prepara los originales automáticamente.
 
 ## Reglas del contenido
 

@@ -5,7 +5,7 @@ DirectoryIndex index.html
 
 <IfModule mod_mime.c>
   AddType image/webp .webp
-  AddType video/mp4 .mp4
+  AddType video/mp4 .mp4 .mov
   AddType text/vtt .vtt
   AddType application/json .json
   AddType image/svg+xml .svg
@@ -24,7 +24,7 @@ DirectoryIndex index.html
   <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(jpg|webp|png|mp4|svg)$">
+  <FilesMatch "\.(jpg|webp|png|mp4|mov|svg)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.(html|json)$">
