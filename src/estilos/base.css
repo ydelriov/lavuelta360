@@ -205,16 +205,6 @@ body.sin-notas .nota{display:none}
 .migas a{min-height:44px;display:inline-flex;align-items:center}
 .ficha-visor{aspect-ratio:2/1;min-height:280px}
 @media (max-width:767px){.ficha-visor{aspect-ratio:auto;height:62vh}}
-.ficha-cuerpo{display:grid;gap:var(--space-5);padding:var(--space-5) 0}
-@media (min-width:900px){.ficha-cuerpo{grid-template-columns:3fr 2fr}}
-.ficha-cuerpo h1{font-size:28px;line-height:1.15;font-weight:700;margin:var(--space-2) 0}
-@media (min-width:768px){.ficha-cuerpo h1{font-size:40px}}
-.datos{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);margin:var(--space-4) 0;font-size:15px}
-.datos dt{font-weight:600}
-.datos dd{margin:0}
-.compartir{display:grid;gap:var(--space-2);align-content:start;border:1px solid var(--wf-3);padding:var(--space-3)}
-.compartir h2{font-size:17px;font-weight:600}
-.compartir a,.compartir button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;justify-self:start}
 .aviso-menor{font-size:14px;color:var(--wf-texto-2);border-left:3px solid var(--wf-4);padding-left:var(--space-2)}
 @media (max-width:599px){.pin{width:22px;height:22px;font-size:11px;border-width:1.5px}.pin::before{inset:-3px}}
 .pin:hover,.pin:focus-visible{z-index:3}
@@ -226,7 +216,6 @@ body.sin-notas .nota{display:none}
 video.video-autor{padding:0;background:#000}
 .video-autor .play{width:48px;height:48px;border-radius:50%;background:var(--wf-tinta);color:var(--wf-blanco);display:flex;align-items:center;justify-content:center;font-size:16px}
 .video-autor small{font-size:12px;font-weight:400}
-.ficha-cuerpo .relato{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
-@media (max-width:600px){.relato,.ficha-cuerpo .relato{grid-template-columns:1fr}.video-autor{max-width:260px}}
+@media (max-width:600px){.relato{grid-template-columns:1fr}.video-autor{max-width:260px}}
 /* Videos que no son verticales (p. ej. cuadrados): se ven completos, con bandas, sin recortar */
 video.video-autor{object-fit:contain}

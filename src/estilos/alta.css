@@ -209,7 +209,6 @@ a:hover .foto-img img{transform:scale(1.04)}
 .inmersivo .etiqueta-cat{color:var(--tinta)}
 .inmersivo .distintivo.finalista{background:var(--azul-campana);color:#fff;border:0}
 
-.compartir{align-self:start}
 .inmersivo .enlace{color:#fff;border-bottom-color:var(--amarillo-campana)}
 
 /* Propuesta B: el distintivo va debajo de la etiqueta de categoría, no encima */

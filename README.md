@@ -82,4 +82,4 @@ Las fotos deben publicarse **sin metadatos EXIF ni ubicación GPS**, y los video
 
 ## Medición
 
-Los eventos `filtro_mapa`, `ver_top3`, `elegir_municipio`, `abrir_visor`, `filtro_galeria`, `reproducir_video`, `video_completo`, `compartir`, `clic_tarjeta`, `clic_ver_ficha` y `clic_explora_mapa` se envían a `dataLayer`, listos para Google Analytics 4 por Google Tag Manager.
+Los eventos `filtro_mapa`, `ver_top3`, `elegir_municipio`, `abrir_visor`, `filtro_galeria`, `reproducir_video`, `video_completo`, `clic_tarjeta`, `clic_ver_ficha` y `clic_explora_mapa` se envían a `dataLayer`, listos para Google Analytics 4 por Google Tag Manager.
